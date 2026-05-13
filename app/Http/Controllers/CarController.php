@@ -19,7 +19,7 @@ class CarController extends Controller
 
     public function index()
     {
-        $cars = Car::with('owner')->get();
+        $cars = Car::with(['owner', 'photos'])->get();
         return view('cars.index', compact('cars'));
     }
 

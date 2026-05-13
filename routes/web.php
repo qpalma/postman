@@ -26,16 +26,9 @@ Route::middleware(['setLocale'])->group(function () {
         'confirm' => false,
     ]);
 
-    Route::resource('owners', OwnerController::class)->only(['index']);
+    Route::resource('owners', OwnerController::class);
 
-    Route::middleware(['auth'])->group(function () {
-        Route::resource('cars', CarController::class)->only(['index']);
-    });
-
-    Route::middleware(['auth', 'role:moderator,admin'])->group(function () {
-        Route::resource('owners', OwnerController::class)->only(['create', 'store', 'edit', 'update']);
-        Route::resource('cars', CarController::class)->only(['create', 'store', 'edit', 'update']);
-    });
+    Route::resource('cars', CarController::class);
 
     Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::delete('/owners/{owner}', [OwnerController::class, 'destroy'])->name('owners.destroy');

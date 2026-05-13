@@ -23,6 +23,7 @@
                 <th>{{ __('messages.surname') }}</th>
                 <th>{{ __('messages.owner_actions') }}</th>
                 <th>{{ __('messages.cars') }}</th>
+                <th>Car Photo</th>
                 <th>{{ __('messages.car_actions') }}</th>
             </tr>
 
@@ -56,7 +57,23 @@
                             {{ $car->brand }} {{ $car->model }} ({{ $car->reg_number }}) <br>
                         @endforeach
                     </td>
+                    <td>
+                        @if($owner->cars->first() && $owner->cars->first()->photos->first())
 
+                            <img
+                                src="{{ asset('storage/' . $owner->cars->first()->photos->first()->path) }}"
+                                style="
+                width: 120px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 8px;
+            "
+                            >
+
+                        @else
+                            No photo
+                        @endif
+                    </td>
                     <td>
                         @foreach($owner->cars as $car)
                             @auth
